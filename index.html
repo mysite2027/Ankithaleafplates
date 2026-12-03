@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankitha Leaf Plates & Paper Plates — Bulk Function & Event Supplies</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --accent: #16a34a;
+      --gold: #d97706;
+      --whatsapp: #15803d;
+      --card: #ffffff;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 50%, #ecfdf5 100%);
+      background-attachment: fixed;
+      color: #1e293b;
+      line-height: 1.5;
+      padding-bottom: 52px;
+    }
+    header {
+      background: linear-gradient(125deg, #14532d 0%, #166534 55%, #b45309 100%);
+      color: #fff;
+      text-align: center;
+      padding: 32px 16px 46px;
+      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.22);
+    }
+    .logo-mark {
+      width: 62px; height: 62px; margin: 0 auto 10px; background: #fefce8; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+    header h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.3px; margin-bottom: 4px; }
+    header p { font-size: 0.92rem; color: #fef3c7; font-weight: 500; }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px;
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(4px);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.77rem; font-weight: 700;
+    }
+    .container { max-width: 600px; margin: -24px auto 0; padding: 0 14px; }
+    .card {
+      background: var(--card); border: 1px solid #bbf7d0; border-radius: 18px;
+      padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+    h2 { font-size: 1.08rem; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; color: #14532d; }
+    .step-badge {
+      background: linear-gradient(135deg, #16a34a, #d97706);
+      color: #fff; width: 25px; height: 25px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .spec-pill {
+      display: inline-block; background: #f0fdf4; color: #15803d; border: 1px solid #86efac;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.81rem; margin-bottom: 12px;
+    }
+    .item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .item-card {
+      border: 2px solid #e2e8f0; border-radius: 12px; padding: 11px 12px;
+      background: #fff; transition: 0.15s;
+    }
+    .item-card.selected {
+      border-color: #16a34a;
+      background: linear-gradient(180deg, #f0fdf4 0%, #fefce8 100%);
+    }
+    .item-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;
+    }
+    .item-name { font-weight: 800; font-size: 0.9rem; color: #14532d; }
+    .item-sub { font-size: 0.74rem; color: #64748b; margin-bottom: 6px; }
+    .qty-row { display: flex; align-items: center; gap: 6px; }
+    .qty-row input {
+      padding: 6px 8px; font-size: 0.86rem; border-radius: 8px; border: 1.5px solid #cbd5e1;
+    }
+
+    /* High-Quality Reference / Custom Print Photo Uploader */
+    .upload-zone {
+      border: 2.5px dashed #22c55e;
+      background: linear-gradient(180deg, #f0fdf4 0%, #fefce8 100%);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: #15803d;
+      background: #dcfce7;
+    }
+    .upload-icon { font-size: 1.9rem; margin-bottom: 4px; display: block; }
+    .upload-title { font-weight: 800; font-size: 0.96rem; color: #14532d; }
+    .upload-sub { font-size: 0.79rem; color: #475569; margin-top: 4px; }
+    .upload-btn-pill {
+      display: inline-block; margin-top: 10px; background: #16a34a; color: #fff;
+      padding: 8px 16px; border-radius: 999px; font-size: 0.83rem; font-weight: 700;
+    }
+    .upload-status-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; padding: 8px 12px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.82rem; font-weight: 700;
+    }
+    .clear-btn {
+      background: none; border: none; color: #dc2626; font-weight: 700; cursor: pointer; font-size: 0.8rem;
+      text-decoration: underline;
+    }
+    .preview-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px;
+    }
+    .preview-item {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      border: 2px solid #86efac; background: #fff;
+    }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preview-badge {
+      position: absolute; bottom: 4px; left: 4px; background: rgba(20,83,45,0.85);
+      color: #fff; font-size: 0.66rem; padding: 2px 6px; border-radius: 6px; font-weight: 700;
+    }
+    .remove-photo-btn {
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+      border: none; background: #dc2626; color: #fff; font-weight: 800; cursor: pointer;
+      font-size: 0.78rem; line-height: 1;
+    }
+
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 4px; color: #334155; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 0.94rem; background: #fff;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #16a34a; }
+
+    .summary-box {
+      background: linear-gradient(180deg, #f0fdf4 0%, #fefce8 100%);
+      border: 1px solid #86efac; border-radius: 12px; padding: 14px; font-size: 0.9rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px; }
+    .upi-box {
+      background: #fefce8; border: 1.5px dashed #eab308; border-radius: 12px;
+      padding: 14px; margin-top: 12px; font-size: 0.85rem; text-align: center;
+    }
+    .qr-wrap {
+      margin: 10px auto 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .qr-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px; box-shadow: 0 3px 10px rgba(15,23,42,0.06);
+    }
+    .qr-caption { font-size: 0.76rem; color: #475569; font-weight: 600; }
+    .upi-link-btn {
+      display: inline-block; margin-top: 8px; padding: 9px 16px;
+      background: #14532d; color: #ffffff; text-decoration: none;
+      border-radius: 9px; font-size: 0.85rem; font-weight: 700;
+    }
+    .btn-wa {
+      width: 100%; background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff; border: none; border-radius: 12px;
+      padding: 16px; font-size: 1.02rem; font-weight: 800; cursor: pointer; margin-top: 14px;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    }
+    .btn-wa:hover { filter: brightness(1.05); }
+    .address-footer {
+      background: #14532d; color: #ecfdf5; border-radius: 16px; padding: 18px;
+      font-size: 0.84rem; text-align: center; margin-top: 8px;
+    }
+    .address-footer strong { color: #fde68a; }
+    .rating-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fefce8; border: 1px solid #fde68a; border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 12px;
+    }
+    .stars { color: #f59e0b; font-size: 1rem; letter-spacing: 1px; }
+    .review-list { display: grid; gap: 10px; }
+    .review-card {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px 14px;
+    }
+    .review-top {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;
+    }
+    .reviewer-name { font-weight: 800; font-size: 0.88rem; color: #14532d; }
+    .verified-tag {
+      font-size: 0.7rem; background: #dcfce7; color: #166534; padding: 2px 7px;
+      border-radius: 999px; font-weight: 700;
+    }
+    .review-text { font-size: 0.84rem; color: #334155; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark" aria-hidden="true">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="14" stroke="#14532D" stroke-width="2.5"/>
+      <path d="M11 23C11 16 16 11 24 11C24 19 19 24 12 24" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M12 24L21 15" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>Ankitha Leaf Plates &amp; Paper Plates</h1>
+  <p>Manufacturers &amp; Wholesale Suppliers for All Weddings, Functions &amp; Events</p>
+  <div class="hero-badges">
+    <span class="hero-badge">🍃 Direct Manufacturer</span>
+    <span class="hero-badge">🍽️ Complete Function Supplies</span>
+    <span class="hero-badge">🚚 Ganguru • Vijayawada • Krishna Dist.</span>
+  </div>
+</header>
+
+<div class="container">
+  <!-- STEP 1: SELECT ITEMS & QUANTITIES -->
+  <div class="card">
+    <h2><span class="step-badge">1</span> Select Function Items &amp; Quantities</h2>
+    <div class="spec-pill">Enter packs / bundles / boxes needed (leave 0 if not needed)</div>
+    <div class="item-grid" id="itemGrid">
+      <div class="item-card" id="card-leaf">
+        <div class="item-top"><span class="item-name">🍃 Leaf Plates</span></div>
+        <div class="item-sub">Eco-friendly traditional dining plates</div>
+        <div class="qty-row"><input type="number" min="0" value="0" data-label="Leaf Plates" oninput="updateSummary()" placeholder="Qty / Packs" /></div>
+      </div>
+
+      <div class="item-card" id="card-buffet">
+        <div class="item-top"><span class="item-name">🍽️ Buffet Plates</span></div>
+        <div class="item-sub">Heavy-duty catering &amp; marriage plates</div>
+        <div class="qty-row"><input type="number" min="0" value="0" data-label="Buffet Plates" oninput="updateSummary()" placeholder="Qty / Packs" /></div>
+      </div>
+
+      <div class="item-card" id="card-silver">
+        <div class="item-top"><span class="item-name">⚪ Silver Plates</span></div>
+        <div class="item-sub">Laminated silver paper plates</div>
+        <div class="qty-row"><input type="number" min="0" value="0" data-label="Silver Plates" oninput="updateSummary()" placeholder="Qty / Packs" /></div>
+      </div>
+
+      <div class="item-card" id="card-green">
+        <div class="item-top"><span class="item-name">🟢 Green Plates</span></div>
+        <div class="item-sub">Banana-leaf finish paper plates</div>
+        <div class="qty-row"><input type="number" min="0" value="0" data-label="Green Plates" oninput="updateSummary()" placeholder="Qty / Packs" /></div>
+      </div>
+
+      <div class="item-card" id="card-disposables">
+        <div class="item-top"><span class="item-name">🥤 All Disposables</span></div>
+        <div class="item-sub">Glasses, spoons, bowls, tissues, rolls</div>
+        <div class="qty-row"><input type="number" min="0" value="0" data-label="Disposable Items (Glasses/Spoons/Bowls)" oninput="updateSummary()" placeholder="Qty / Packs" /></div>
+      </div>
+
+      <div class="item-card" id="card-water">
+        <div class="item-top"><span class="item-name">💧 1/2 L Water Bottles</span></div>
+        <div class="item-sub">500 ml function water bottle cases</div>
+        <div class="qty-row"><input type="number" min="0" value="0" data-label="1/2 Litre Water Bottles (Cases)" oninput="updateSummary()" placeholder="Cases" /></div>
+      </div>
+
+      <div class="item-card" id="card-icecream" style="grid-column: span 2;">
+        <div class="item-top"><span class="item-name">🍨 Function Ice Cream Supply</span></div>
+        <div class="item-sub">Bulk party tubs / cups for weddings &amp; receptions</div>
+        <div class="qty-row"><input type="number" min="0" value="0" data-label="Ice Cream Bulk Order" oninput="updateSummary()" placeholder="Boxes / Tubs" /></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: HD PHOTO / SAMPLE / LIST UPLOADER -->
+  <div class="card">
+    <h2><span class="step-badge">2</span> Upload Reference Photos / Handwritten List (Optional)</h2>
+    <div class="upload-zone" id="dropZone" onclick="document.getElementById('photoInput').click()">
+      <span class="upload-icon">📸</span>
+      <div class="upload-title">Tap to Upload Sample Plate Photos or Function Item List</div>
+      <div class="upload-sub">Supports high-resolution JPG, PNG, HEIC, WEBP • Zero compression</div>
+      <span class="upload-btn-pill">+ Attach HD Photos / Requirement Sheet</span>
+      <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)" />
+    </div>
+
+    <div class="upload-status-bar">
+      <span id="photoCounter">0 reference files attached</span>
+      <button type="button" class="clear-btn" onclick="clearAllPhotos()">Clear All</button>
+    </div>
+
+    <div class="preview-grid" id="previewGrid"></div>
+  </div>
+
+  <!-- STEP 3: EVENT & DELIVERY DETAILS -->
+  <div class="card">
+    <h2><span class="step-badge">3</span> Event &amp; Delivery Details</h2>
+    <label for="custName">Customer / Caterer Name *</label>
+    <input type="text" id="custName" placeholder="Enter your name or catering firm" required />
+
+    <label for="custPhone">Phone / WhatsApp Number *</label>
+    <input type="tel" id="custPhone" placeholder="10-digit mobile number" required />
+
+    <label for="eventDate">Function / Delivery Date *</label>
+    <input type="date" id="eventDate" />
+
+    <label for="custAddress">Function Hall / Delivery Location *</label>
+    <textarea id="custAddress" rows="2" placeholder="Function Hall Name, Area, Vijayawada / Krishna District"></textarea>
+
+    <label for="advanceAmount">Advance / Payment Amount (₹ — Optional for UPI QR)</label>
+    <input type="number" id="advanceAmount" min="0" step="1" placeholder="Enter agreed amount if paying advance via UPI" oninput="updateUpiQr()" />
+
+    <label for="custNote">Additional Items or Size Notes</label>
+    <input type="text" id="custNote" placeholder="e.g., 12-inch buffet plates, paper cups, tissue packs" />
+  </div>
+
+  <!-- STEP 4: SUMMARY, UPI QR & SUBMIT -->
+  <div class="card">
+    <h2><span class="step-badge">4</span> Inquiry Summary, UPI QR &amp; WhatsApp Dispatch</h2>
+    <div class="summary-box" id="summaryBox">
+      <div class="summary-row"><span>Selected Items:</span><strong id="sumItems">None selected yet</strong></div>
+      <div class="summary-row"><span>Attached Photos/Lists:</span><strong id="sumPhotos">0 files</strong></div>
+      <div class="summary-row"><span>Dispatch Desk:</span><strong>K. Naga Raju (+91 9849755815)</strong></div>
+    </div>
+
+    <div class="upi-box">
+      <strong>Scan UPI QR for Advance / Order Payment:</strong><br/>
+      <strong id="upiDisplay">9849755815@ybl</strong>
+
+      <div class="qr-wrap">
+        <div class="qr-card">
+          <img id="upiQrImg" alt="Ankitha Leaf Plates UPI QR Code" width="176" height="176" style="display:block; border-radius:6px;" />
+        </div>
+        <div class="qr-caption" id="qrAmountLabel">UPI QR for Ankitha Leaf Plates &amp; Paper Plates</div>
+      </div>
+
+      <a id="upiPayAppLink" class="upi-link-btn" href="upi://pay?pa=9849755815@ybl&pn=Ankitha%20Leaf%20Plates&cu=INR">
+        Open UPI App
+      </a>
+    </div>
+
+    <button type="button" class="btn-wa" onclick="sendBulkInquiry()">
+      Send Bulk Order &amp; Photos on WhatsApp →
+    </button>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="card">
+    <h2>⭐ Trusted by Caterers &amp; Families in Vijayawada</h2>
+    <div class="rating-banner">
+      <div>
+        <div class="stars">★★★★★</div>
+        <div style="font-size:0.8rem; color:#14532d; font-weight:700;">4.9 / 5 Supplier Rating</div>
+      </div>
+      <div style="font-size:0.8rem; font-weight:800; color:#15803d;">Direct Godown Rates</div>
+    </div>
+    <div class="review-list">
+      <div class="review-card">
+        <div class="review-top">
+          <span class="reviewer-name">Srinivas Caterers • Vijayawada</span>
+          <span class="verified-tag">✓ Regular Client</span>
+        </div>
+        <div class="stars" style="font-size:0.82rem;">★★★★★</div>
+        <p class="review-text">One-stop godown for buffet plates, green plates, 1/2 litre water bottles, and ice cream for marriage functions. Always ready on time.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <span class="reviewer-name">Prasad Rao • Penamaluru</span>
+          <span class="verified-tag">✓ Verified Buyer</span>
+        </div>
+        <div class="stars" style="font-size:0.82rem;">★★★★★</div>
+        <p class="review-text">Ordered leaf plates, glasses, and water bottles for our housewarming function. Sturdy plate quality and smooth WhatsApp coordination.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="address-footer">
+    <strong>ANKITHA LEAF PLATES &amp; PAPER PLATES</strong><br/>
+    Prop: K. Naga Raju • Cell: 9849755815, 9493235815<br/>
+    Door No. 4-55, Godown No. 15, Vijaya Spinning Mill Premises,<br/>
+    Ganguru Village, Penamaluru Mandal, Krishna District, A.P. - 521139
+  </div>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "919849755815";
+  const UPI_ID = "9849755815@ybl";
+  const PAYEE_NAME = "Ankitha Leaf Plates";
+  let uploadedFiles = [];
+
+  const dropZone = document.getElementById("dropZone");
+  dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+  dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+
+  function handleFiles(fileList) {
+    const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+    if (!files.length) return;
+    uploadedFiles = uploadedFiles.concat(files);
+    renderPreviews();
+    updateSummary();
+  }
+
+  function removePhoto(idx) {
+    uploadedFiles.splice(idx, 1);
+    renderPreviews();
+    updateSummary();
+  }
+
+  function clearAllPhotos() {
+    uploadedFiles = [];
+    document.getElementById("photoInput").value = "";
+    renderPreviews();
+    updateSummary();
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function renderPreviews() {
+    const grid = document.getElementById("previewGrid");
+    grid.innerHTML = "";
+    uploadedFiles.forEach((file, idx) => {
+      const url = URL.createObjectURL(file);
+      const item = document.createElement("div");
+      item.className = "preview-item";
+      item.innerHTML = `
+        <img src="${url}" alt="Reference ${idx + 1}" />
+        <span class="preview-badge">#${idx + 1} • ${formatBytes(file.size)}</span>
+        <button type="button" class="remove-photo-btn" onclick="removePhoto(${idx})">×</button>
+      `;
+      grid.appendChild(item);
+    });
+  }
+
+  function getSelectedItems() {
+    const inputs = document.querySelectorAll("#itemGrid input[type='number']");
+    const selected = [];
+    inputs.forEach(inp => {
+      const qty = parseInt(inp.value, 10) || 0;
+      const card = inp.closest(".item-card");
+      if (qty > 0) {
+        card.classList.add("selected");
+        selected.push(`${inp.dataset.label}: ${qty}`);
+      } else {
+        card.classList.remove("selected");
+      }
+    });
+    return selected;
+  }
+
+  function updateSummary() {
+    const items = getSelectedItems();
+    document.getElementById("sumItems").innerText = items.length ? items.join(" | ") : "None selected yet";
+    document.getElementById("photoCounter").innerText = `${uploadedFiles.length} reference file(s) attached`;
+    document.getElementById("sumPhotos").innerText = `${uploadedFiles.length} file(s)`;
+  }
+
+  function updateUpiQr() {
+    const amtVal = parseFloat(document.getElementById("advanceAmount").value);
+    const hasAmt = !isNaN(amtVal) && amtVal > 0;
+    let upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&cu=INR`;
+    if (hasAmt) upiUri += `&am=${encodeURIComponent(amtVal.toFixed(2))}`;
+
+    document.getElementById("upiQrImg").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(upiUri)}`;
+    document.getElementById("qrAmountLabel").innerText = hasAmt
+      ? `UPI QR for ₹${amtVal.toFixed(2)} (${UPI_ID})`
+      : `Scan to Pay Ankitha Leaf Plates (${UPI_ID})`;
+    const appLink = document.getElementById("upiPayAppLink");
+    appLink.href = upiUri;
+    appLink.innerText = hasAmt ? `Open UPI App (₹${amtVal.toFixed(2)})` : "Open UPI App";
+  }
+
+  async function sendBulkInquiry() {
+    const items = getSelectedItems();
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const eventDate = document.getElementById("eventDate").value;
+    const address = document.getElementById("custAddress").value.trim();
+    const note = document.getElementById("custNote").value.trim();
+    const adv = document.getElementById("advanceAmount").value.trim();
+
+    if (!name || !phone || !address) {
+      alert("Please fill in Name, Phone Number, and Function Hall / Delivery Location.");
+      return;
+    }
+
+    const msg =
+`*BULK ORDER INQUIRY — ANKITHA LEAF PLATES*
+----------------------------
+*Items Requested:*
+${items.length ? items.map(i => "• " + i).join("\n") : "• General Function Supply Inquiry"}
+${note ? `*Additional Notes:* ${note}\n` : ""}${adv ? `*Advance Paid via UPI:* ₹${adv}\n` : ""}----------------------------
+*Customer / Caterer:* ${name}
+*Phone:* ${phone}
+${eventDate ? `*Function Date:* ${eventDate}\n` : ""}*Delivery Location:* ${address}
+*Attached Photos/Lists:* ${uploadedFiles.length} file(s)
+----------------------------
+Please confirm stock availability & bulk quotation.`;
+
+    if (uploadedFiles.length > 0 && navigator.canShare && navigator.canShare({ files: uploadedFiles })) {
+      try {
+        await navigator.share({
+          title: "Ankitha Leaf Plates Bulk Order",
+          text: msg,
+          files: uploadedFiles
+        });
+        return;
+      } catch (err) {}
+    }
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  updateSummary();
+  updateUpiQr();
+</script>
+</body>
+</html>
